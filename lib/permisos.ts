@@ -15,6 +15,7 @@ const PERMISOS = {
   "repuestos.carga_masiva": ["superadmin", "admin"],
   "proveedores.crear": ["superadmin", "admin"],
   "marcas.crear": ["superadmin", "admin"],
+  "catalogo.editar": ["superadmin", "admin"],
   "clientes.eliminar": ["superadmin", "admin"],
   "vehiculos.eliminar": ["superadmin", "admin"],
   "entidades.editar": ["superadmin"],

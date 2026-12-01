@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Eye, MoreHorizontal, Plus, Search, Edit, Trash2, Package, AlertTriangle, Upload } from "lucide-react"
+import { Eye, MoreHorizontal, Plus, Search, Edit, Trash2, Package, AlertTriangle, Upload, Tags } from "lucide-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -283,6 +283,14 @@ export default function RepuestosPage() {
           </div>
         </div>
         <div className="flex gap-2">
+          {user?.modulos?.control_roles && (
+            <Link href="/repuestos/catalogo">
+              <Button variant="outline">
+                <Tags className="mr-2 h-4 w-4" />
+                Categorías y marcas
+              </Button>
+            </Link>
+          )}
           {canImportKardex && (
             <Link href="/inventario/carga-masiva">
               <Button variant="outline">

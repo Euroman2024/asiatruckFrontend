@@ -147,7 +147,37 @@ export const apiCatalogos = {
   /** Si ya existe una marca con ese nombre, devuelve la existente en vez de duplicarla */
   crearMarca: (nombre: string): Promise<OpcionCatalogo & { existente: boolean }> =>
     apiRequest('repuestos/api_catalogos.php?tipo=marcas', { method: 'POST', body: JSON.stringify({ nombre }) }),
+
+  // Administración de categorías y marcas (se sincroniza con la página web)
+  /** Todas, también las inactivas, con el número de repuestos activos que las usan */
+  listarTodas: (tipo: TipoCatalogo): Promise<ItemCatalogo[]> =>
+    apiRequest(`repuestos/api_catalogos.php?tipo=${tipo}&incluir_inactivos=1`),
+  /** Si ya existe con ese nombre (aunque esté inactiva) la reutiliza y la reactiva */
+  crear: (tipo: TipoCatalogo, nombre: string): Promise<OpcionCatalogo & { existente: boolean } & ConSincronizacionWeb> =>
+    apiRequest(`repuestos/api_catalogos.php?tipo=${tipo}`, { method: 'POST', body: JSON.stringify({ nombre }) }),
+  /** Renombrar y/o activar-desactivar */
+  actualizar: (
+    tipo: TipoCatalogo,
+    id: number,
+    cambios: { nombre?: string; estado?: 'activo' | 'inactivo' },
+  ): Promise<ItemCatalogo & ConSincronizacionWeb> =>
+    apiRequest(`repuestos/api_catalogos.php?tipo=${tipo}&id=${id}`, { method: 'PUT', body: JSON.stringify(cambios) }),
 };
+
+export type TipoCatalogo = 'categorias' | 'marcas'
+
+export interface ItemCatalogo {
+  id: number
+  nombre: string
+  estado: 'activo' | 'inactivo'
+  /** Repuestos activos que la usan */
+  repuestos: number
+}
+
+/** Resultado del envío a la página web (null si la empresa no tiene página web) */
+export interface ConSincronizacionWeb {
+  sincronizacion_web?: { ok: boolean; error: string | null; sin_conexion: boolean } | null
+}
 
 /** Mensaje legible de un error de apiRequest ("API Error (409): {"error":"..."}") */
 export function mensajeDeError(error: unknown, porDefecto: string): string {
